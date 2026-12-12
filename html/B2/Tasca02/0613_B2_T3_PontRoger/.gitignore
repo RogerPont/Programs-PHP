@@ -1,0 +1,14 @@
+# Enunciats i documentació local
+*.pdf
+
+# Fitxers d'entorn i configuració local
+.env
+.env.local
+*.log
+
+# Fitxers de l'editor i del sistema operatiu
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

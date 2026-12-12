@@ -20,7 +20,7 @@ class Tasca
         $stmt->execute(['id' => $id]);
         $tasca = $stmt->fetch();
         return $tasca === false ? null : $tasca;
-    } 
+    }
 
     public function create(string $nom): int {
         $stmt = $this->pdo->prepare("INSERT INTO tasques (nom) VALUES (:nom)");

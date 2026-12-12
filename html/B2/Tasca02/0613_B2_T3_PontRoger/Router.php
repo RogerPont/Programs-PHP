@@ -5,7 +5,7 @@ class Router
 {
     private array $router = [];
 
-    private fuction dispatch(); 
+    private fuction dispatch();
 }
 
 
