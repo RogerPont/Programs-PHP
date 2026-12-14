@@ -1,54 +1,183 @@
 /* ==========================================================================
-   Gestor de Tasques (Mini MVC) - Estils personalitzats sobre Bootstrap 5
+   Gestor de Tasques (Mini MVC) - Disseny minimalista amb barra lateral
    ========================================================================== */
 
 :root {
-    --app-primary: #1d4ed8;
-    --app-primary-dark: #1e3a8a;
-    --app-bg: #f4f6f9;
-    --app-surface: #ffffff;
-    --app-border: #e2e8f0;
-    --app-text: #1e293b;
-    --app-muted: #64748b;
+    --fons: #f6f5f2;
+    --superficie: #ffffff;
+    --vora: #e6e4de;
+    --vora-suau: #f0eee9;
+    --text: #1c1917;
+    --text-suau: #57534e;
+    --text-atenuat: #78716c;
+    --accent: #1c1917;
+    --accent-hover: #3b3734;
+    --perill: #b91c1c;
+    --perill-fons: #fef2f2;
+    --perill-vora: #fecaca;
 }
 
 html, body {
     height: 100%;
-    background-color: var(--app-bg);
-    color: var(--app-text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--fons);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Barra de navegació superior */
-.app-navbar {
-    background: linear-gradient(135deg, var(--app-primary-dark), var(--app-primary));
-    box-shadow: 0 2px 10px rgba(30, 58, 138, 0.18);
+/* Estructura principal: barra lateral esquerra + contingut a la dreta */
+.marc-app {
+    display: flex;
+    min-height: 100vh;
 }
 
-.app-navbar .navbar-brand {
+.barra-lateral {
+    width: 240px;
+    flex-shrink: 0;
+    background-color: var(--superficie);
+    border-right: 1px solid var(--vora);
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem 1.25rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.marca-app {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--text);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--vora-suau);
+}
+
+.marca-icona {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 6px;
+    background-color: var(--accent);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.marca-nom {
     font-weight: 600;
-    letter-spacing: -0.01em;
+    font-size: 0.98rem;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
 }
 
-.app-navbar .nav-link {
-    color: rgba(255, 255, 255, 0.85);
-    transition: color 0.2s ease, transform 0.2s ease;
+.marca-subtitol {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-atenuat);
+    font-weight: 400;
 }
 
-.app-navbar .nav-link:hover,
-.app-navbar .nav-link.active {
+.titol-seccio-nav {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-atenuat);
+    font-weight: 600;
+    padding: 0 0.65rem;
+    margin-bottom: 0.5rem;
+}
+
+.nav-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.nav-lateral .enllac-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text-suau);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-lateral .enllac-nav:hover {
+    background-color: var(--fons);
+    color: var(--text);
+}
+
+.nav-lateral .enllac-nav.actiu {
+    background-color: var(--accent);
     color: #ffffff;
 }
 
-/* Animació suau d'entrada de les vistes */
-.fade-in-up {
-    animation: fadeInUp 0.35s ease-out both;
+.info-lateral {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--vora-suau);
+    font-size: 0.76rem;
+    color: var(--text-atenuat);
 }
 
-@keyframes fadeInUp {
+/* Zona dreta (contingut + peu fix a baix) */
+.zona-principal {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.barra-mobil {
+    display: none;
+    background-color: var(--superficie);
+    border-bottom: 1px solid var(--vora);
+    padding: 0.85rem 1.25rem;
+}
+
+.contingut-principal {
+    max-width: 980px;
+    width: 100%;
+    padding: 2.5rem 2.75rem;
+    flex: 1;
+}
+
+@media (max-width: 991.98px) {
+    .marc-app {
+        flex-direction: column;
+    }
+    .barra-lateral {
+        display: none;
+    }
+    .barra-mobil {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .contingut-principal {
+        padding: 1.5rem 1.25rem;
+    }
+}
+
+/* Animació suau d'entrada */
+.animacio-entrada {
+    animation: entrarSuau 0.28s ease-out both;
+}
+
+@keyframes entrarSuau {
     from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(8px);
     }
     to {
         opacity: 1;
@@ -56,83 +185,238 @@ html, body {
     }
 }
 
-/* Targetes i panells */
-.app-card {
-    background-color: var(--app-surface);
-    border: 1px solid var(--app-border);
-    border-radius: 0.75rem;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+/* Targetes i panells minimalistes */
+.panell {
+    background-color: var(--superficie);
+    border: 1px solid var(--vora);
+    border-radius: 10px;
 }
 
-.feature-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
-}
-
-.feature-icon {
-    width: 3rem;
-    height: 3rem;
-    border-radius: 0.75rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.35rem;
-}
-
-/* Taula de tasques */
-.table-tasques thead th {
-    background-color: #1e293b;
-    color: #f8fafc;
-    font-weight: 600;
-    font-size: 0.85rem;
+.etiqueta-kicker {
+    font-size: 0.72rem;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    border: none;
+    letter-spacing: 0.09em;
+    color: var(--text-atenuat);
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 0.5rem;
 }
 
-.table-tasques tbody tr {
+/* Llista de funcions a la portada */
+.llista-funcions {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.llista-funcions li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--vora-suau);
     transition: background-color 0.15s ease;
 }
 
-.table-tasques tbody tr:hover {
-    background-color: #f1f5f9;
+.llista-funcions li:last-child {
+    border-bottom: none;
 }
 
-.btn-action {
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+.llista-funcions li:hover {
+    background-color: #faf9f6;
 }
 
-.btn-action:hover {
-    transform: translateY(-1px);
+.icona-funcio {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 6px;
+    background-color: var(--fons);
+    border: 1px solid var(--vora);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.95rem;
 }
 
-/* Estat buit (Empty state) */
-.empty-state {
+/* Breadcrumbs minimalistes */
+.fil-ariadna {
+    margin-bottom: 1.25rem;
+    font-size: 0.82rem;
+}
+
+.fil-ariadna a {
+    color: var(--text-atenuat);
+    text-decoration: none;
+}
+
+.fil-ariadna a:hover {
+    color: var(--text);
+    text-decoration: underline;
+}
+
+/* Taula minimalista de tasques */
+.taula-minimal {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.taula-minimal thead th {
+    background-color: transparent;
+    color: var(--text-atenuat);
+    font-weight: 500;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--vora);
+    padding: 0.8rem 1.25rem;
+}
+
+.taula-minimal tbody td {
+    border-bottom: 1px solid var(--vora-suau);
+    padding: 0.95rem 1.25rem;
+    vertical-align: middle;
+}
+
+.taula-minimal tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.taula-minimal tbody tr {
+    transition: background-color 0.14s ease;
+}
+
+.taula-minimal tbody tr:hover {
+    background-color: #faf9f6;
+}
+
+.codi-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    color: var(--text-atenuat);
+}
+
+/* Botons minimalistes */
+.boto-negre {
+    background-color: var(--accent);
+    border: 1px solid var(--accent);
+    color: #ffffff;
+    border-radius: 7px;
+    font-weight: 500;
+    font-size: 0.88rem;
+    padding: 0.5rem 1rem;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.boto-negre:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #ffffff;
+}
+
+.boto-suau {
+    background-color: var(--superficie);
+    border: 1px solid var(--vora);
+    color: var(--text);
+    border-radius: 7px;
+    font-weight: 500;
+    font-size: 0.88rem;
+    padding: 0.5rem 1rem;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.boto-suau:hover {
+    background-color: var(--fons);
+    border-color: #c7c3ba;
+    color: var(--text);
+}
+
+.boto-perill-suau {
+    background-color: var(--superficie);
+    border: 1px solid var(--perill-vora);
+    color: var(--perill);
+    border-radius: 7px;
+    font-weight: 500;
+    font-size: 0.84rem;
+    padding: 0.35rem 0.7rem;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.boto-perill-suau:hover {
+    background-color: var(--perill-fons);
+    border-color: #f87171;
+    color: #991b1b;
+}
+
+.boto-petit {
+    font-size: 0.82rem;
+    padding: 0.35rem 0.7rem;
+}
+
+/* Inputs nets */
+.form-control {
+    border: 1px solid var(--vora);
+    border-radius: 7px;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.95rem;
+    background-color: var(--superficie);
+    color: var(--text);
+}
+
+.form-control:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(28, 25, 23, 0.08);
+}
+
+/* Estat buit */
+.estat-buit {
     padding: 3.5rem 1.5rem;
     text-align: center;
-    color: var(--app-muted);
+    color: var(--text-atenuat);
 }
 
-.empty-state-icon {
-    font-size: 3.25rem;
-    color: #94a3b8;
+.estat-buit i {
+    font-size: 2.25rem;
+    color: #a8a29e;
+    display: block;
     margin-bottom: 0.75rem;
 }
 
-/* Breadcrumbs */
-.breadcrumb-wrapper {
-    background-color: var(--app-surface);
-    border: 1px solid var(--app-border);
-    border-radius: 0.5rem;
-    padding: 0.55rem 1rem;
-    margin-bottom: 1.25rem;
+/* Recompte discret */
+.resum-recompte {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--text-suau);
+    background-color: var(--superficie);
+    border: 1px solid var(--vora);
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
 }
 
-/* Peu de pàgina fix a la part inferior */
-.app-footer {
-    background-color: #0f172a;
-    color: #cbd5e1;
-    font-size: 0.875rem;
-    border-top: 3px solid var(--app-primary);
+/* 404 tipogràfic */
+.numero-404 {
+    font-size: 4.5rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: #d6d3cd;
+}
+
+/* Alertes flash netes */
+.alert {
+    border-radius: 8px;
+    box-shadow: none !important;
+    font-size: 0.88rem;
+}
+
+/* Peu fix a baix */
+.peu-minimal {
+    border-top: 1px solid var(--vora);
+    background-color: var(--superficie);
+    padding: 0.95rem 2.75rem;
+    font-size: 0.8rem;
+    color: var(--text-atenuat);
 }

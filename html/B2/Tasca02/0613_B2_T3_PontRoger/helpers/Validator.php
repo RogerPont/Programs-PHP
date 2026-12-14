@@ -23,8 +23,7 @@ class Validator
             return false;
         }
 
-        $longitud = function_exists('mb_strlen') ? mb_strlen($valor, 'UTF-8') : strlen($valor);
-        if ($longitud > self::MAX_NOM_LENGTH) {
+        if (strlen($valor) > self::MAX_NOM_LENGTH) {
             $this->errors['nom'] = 'El nom de la tasca no pot superar els ' . self::MAX_NOM_LENGTH . ' caràcters.';
             return false;
         }
@@ -81,8 +80,8 @@ class Validator
     }
 
     // Retorna un valor netejat per guardar-lo o repoblar el formulari
-    public function getClean(string $camp, string $default = ''): string
+    public function getClean(string $camp): string
     {
-        return isset($this->dadesNetes[$camp]) ? (string) $this->dadesNetes[$camp] : $default;
+        return isset($this->dadesNetes[$camp]) ? (string) $this->dadesNetes[$camp] : '';
     }
 }
